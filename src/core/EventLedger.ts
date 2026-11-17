@@ -33,13 +33,8 @@ export class EventLedger {
     return [...this.events];
   }
 
-  public undoLast(): LedgerEvent | null {
-    const activeEvents = this.events.filter(e => e.type !== 'match_start');
-    if (activeEvents.length === 0) return null;
-
-    const lastEvent = activeEvents[activeEvents.length - 1];
-    this.events = this.events.filter(e => e.id !== lastEvent.id);
-    return lastEvent;
+  public undoLast(): LedgerEvent | undefined {
+    return this.events.pop();
   }
 
   public reset(): void {
