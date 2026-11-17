@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MatchClock } from '../core/MatchClock';
 import { ElixirEngine } from '../core/ElixirEngine';
-import { EventLedger, LedgerEvent } from '../core/EventLedger';
+import { EventLedger } from '../core/EventLedger';
+import type { LedgerEvent } from '../core/EventLedger';
 
 export const ElixirTracker: React.FC = () => {
   const clockRef = useRef(new MatchClock());
@@ -199,7 +200,7 @@ export const ElixirTracker: React.FC = () => {
           <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
             <button
               onClick={handleUndo}
-              style={{ flex: '1', background: '#475569', color: '#fff', border: 'none', padding: '12px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
+              style={{ flex: 1, background: '#475569', color: '#fff', border: 'none', padding: '12px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
             >
               UNDO LAST (U)
             </button>
